@@ -20,7 +20,7 @@ pipeline {
 
         stage('Run Application') {
             steps {
-                sh 'java -jar target/MyMavenPracticeAutomationApp-1.0-SNAPSHOT.jar'
+                sh 'java -jar target/MyMavenExerciseAutomationApp-1.0-SNAPSHOT.jar'
             }
         }
     }
