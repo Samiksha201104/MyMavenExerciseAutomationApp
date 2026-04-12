@@ -1,4 +1,4 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" 
+<project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
          http://maven.apache.org/maven-v4_0_0.xsd">
@@ -6,13 +6,12 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.example</groupId>
-  <artifactId>MyMavenPracticeAutomationApp</artifactId>
+  <artifactId>MyMavenExerciseAutomationApp</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
-  <name>MyMavenPracticeAutomationApp</name>
+  <name>MyMavenExerciseAutomationApp</name>
 
-  <!-- Dependencies -->
   <dependencies>
 
     <!-- JUnit -->
@@ -39,11 +38,10 @@
 
   </dependencies>
 
-  <!-- Build Plugins -->
   <build>
     <plugins>
 
-      <!-- Compiler Plugin -->
+      <!-- Compiler -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -54,14 +52,14 @@
         </configuration>
       </plugin>
 
-      <!-- Surefire (Tests) -->
+      <!-- Tests -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>2.22.2</version>
       </plugin>
 
-      <!-- JAR Plugin (clean manifest) -->
+      <!-- Executable JAR -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
@@ -75,7 +73,7 @@
         </configuration>
       </plugin>
 
-      <!-- Shade Plugin (fat JAR) -->
+      <!-- FAT JAR (VERY IMPORTANT) -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
@@ -87,11 +85,25 @@
               <goal>shade</goal>
             </goals>
             <configuration>
+
+              <!-- Fix signature errors -->
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+
               <transformers>
                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                   <mainClass>com.example.App</mainClass>
                 </transformer>
               </transformers>
+
             </configuration>
           </execution>
         </executions>
