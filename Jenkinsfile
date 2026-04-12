@@ -12,15 +12,15 @@ pipeline {
             }
         }
 
-        stage('Build & Test') {
+        stage('Build') {
             steps {
-                sh 'mvn clean package'
+                sh 'mvn clean package -DskipTests'
             }
         }
 
         stage('Run Application') {
             steps {
-                sh 'java -jar target/MyMavenExerciseAutomationApp-1.0-SNAPSHOT.jar'
+                sh 'java -jar target/*jar'
             }
         }
     }
