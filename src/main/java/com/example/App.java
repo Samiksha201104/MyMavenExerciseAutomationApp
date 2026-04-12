@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,9 +15,16 @@ import java.time.Duration;
 public class App {
     public static void main(String[] args) {
 
+        // Setup driver
         WebDriverManager.chromedriver().setup();
-        WebDriver driver = new ChromeDriver();
-        driver.manage().window().maximize();
+
+        // Configure Chrome for Jenkins (headless)
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        WebDriver driver = new ChromeDriver(options);
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
@@ -31,7 +38,7 @@ public class App {
             WebElement addToCart = wait.until(ExpectedConditions.elementToBeClickable(
                     By.xpath("//a[@data-product-id='1']")));
 
-            // Scroll and click using JavaScript (avoids ad overlay)
+            // Scroll and click using JavaScript
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", addToCart);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", addToCart);
 
@@ -45,8 +52,9 @@ public class App {
 
         } catch (Exception e) {
             System.out.println("TEST FAILED: " + e.getMessage());
+        } finally {
+            // Always close browser in Jenkins
+            driver.quit();
         }
-
-        System.out.println("Browser will remain open for inspection.");
     }
 }
